@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Histology & Embryology Final Exam Practice</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --color-bg-light: #f5f8fb;
+      --color-bg-dark: #23263a;
+      --color-accent: #61aceb;
+      --color-accent-dark: #4866a7;
+      --color-correct: #4AE36C;
+      --color-incorrect: #F44336;
+      --color-title: #2d3848;
+      --color-card: #fff;
+      --color-card-dark: #2a2e42;
+      --color-text: #3c4a5b;
+      --color-text-dark: #e3e5ec;
+      --color-progress-bg: #e3e5ec;
+      --color-progress: #61aceb;
+      --border-radius: 18px;
+      --font-ui: 'Segoe UI', Arial, sans-serif;
+      --box-shadow: 0 4px 20px rgba(85, 126, 182, 0.12);
+    }
+    body { font-family: var(--font-ui); margin: 0; background: var(--color-bg-light); color: var(--color-text); transition: background 0.4s, color 0.4s;}
+    body.darkmode {background: var(--color-bg-dark);color: var(--color-text-dark);}
+    h1 {text-align: center; margin-top: 34px; color: var(--color-title); font-size: 2.3rem; font-weight: 700; letter-spacing: 0.05em;}
+    body.darkmode h1 {color: var(--color-accent); text-shadow: 0 2px 6px rgba(61, 132, 219, 0.10);}
+    .container {max-width: 760px; margin: 40px auto 60px auto; background: var(--color-card); border-radius: var(--border-radius); box-shadow: var(--box-shadow); padding: 24px 20px 48px;}
+    body.darkmode .container {background: var(--color-card-dark); box-shadow: 0 4px 20px rgba(61, 132, 219, 0.09);}
+    .theme-toggle {position: fixed; top: 16px; right: 28px; background: var(--color-accent); border: none; color: white; font-size: 1.25em; border-radius: 9px; cursor: pointer; padding: 8px 18px; transition: background 0.2s; box-shadow: 0 2px 8px rgba(61,132,219,0.14); z-index: 99;}
+    body.darkmode .theme-toggle {background: var(--color-accent-dark);}
+    .progressbar {position: sticky; top: 0; z-index: 10; margin-bottom: 18px;}
+    .progress-container {display: flex; align-items: center; background: var(--color-progress-bg); height: 20px; border-radius: 7px; overflow: hidden; box-shadow: 0 3px 8px rgba(73, 119, 180, 0.05);}
+    body.darkmode .progress-container {background: #333858;}
+    .progress-bar {height: 100%; background: linear-gradient(90deg, var(--color-accent), #95caef); transition: width 0.24s;}
+    .progress-label {font-size: 0.98em; font-weight: 500; margin-left: 12px; color: var(--color-title); letter-spacing: 0.02em;}
+    body.darkmode .progress-label {color: #e9edfa;}
+    .exam-form {margin-top: 28px;}
+    .question-card {margin-bottom: 30px; padding: 18px 22px 8px 22px; background: linear-gradient(90deg, #e4f5ff 80%, #c7e5f8 100%); border-radius: var(--border-radius); box-shadow: 0 4px 18px rgba(61,132,219,0.10); transition: background 0.3s, box-shadow 0.3s; position: relative;}
+    body.darkmode .question-card {background: linear-gradient(90deg, #263250 80%, #394574 100%); box-shadow: 0 3px 14px rgba(61,132,219,0.08);}
+    .question {font-size: 1.15em; font-weight: 600; margin-bottom: 8px; margin-top: 8px;}
+    .answers {display: flex; flex-direction: column; gap: 4px; margin-bottom: 0px;}
+    .answer {padding: 8px 14px; background: #f8fbfa; border-radius: 8px; margin-bottom: 5px; transition: background 0.22s, color 0.19s; cursor: pointer; user-select: none; color: #5a6375; border: 1px solid #e0e4ea; font-size: 1em;}
+    body.darkmode .answer {background: #23263a; color: #d2deef; border: 1px solid #3a4470;}
+    .answer.selected {background: var(--color-accent); color: white; border-color: #369df2;}
+    .answer.correct {background: var(--color-correct); color: white; border-color: #369df2;}
+    .answer.incorrect {background: var(--color-incorrect); color: white; border-color: #b83a3a;}
+    .explanation {margin: 10px 0 0 0; padding: 10px 14px; background: #e6ffe6; border-left: 4px solid var(--color-correct); font-size: 1em; color: #28552a; border-radius: 8px; box-shadow: 0 1px 8px rgba(76, 210, 85, 0.10); display: none;}
+    .question-card.graded .explanation {display: block;}
+    body.darkmode .explanation {background: #202f23; color: #d8ffe5; border-left: 4px solid #38a957;}
+    .animations {display: flex; gap: 22px; justify-content: center; align-items: center; margin-bottom: 24px;}
+    .micro-animation, .embryo-animation {width: 66px; height: 66px; border-radius: 50%; background: #e0f2fa; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(61,132,219,0.10); animation: floaty 2.7s infinite alternate ease-in-out;}
+    body.darkmode .micro-animation, body.darkmode .embryo-animation {background: #233255; box-shadow: 0 4px 12px rgba(61,132,219,0.13);}
+    @keyframes floaty {to { transform: translateY(-14px) scale(1.06); }}
+    .submit-btn {width: 100%; font-size: 1.08em; padding: 13px; background: var(--color-accent); color: white; border-radius: var(--border-radius); border: none; font-weight: 700; cursor: pointer; margin:24px 0 12px 0; box-shadow: 0 2px 8px rgba(61,132,219,0.13); letter-spacing:0.04em; transition: background 0.2s;}
+    body.darkmode .submit-btn { background: var(--color-accent-dark); }
+    .score-card {text-align: center; margin-top: 40px; margin-bottom: 38px; font-weight: 700; font-size: 1.24em; color: var(--color-title); background: #e9f7f5; padding: 24px 0 20px 0; border-radius: 18px; box-shadow: 0 3px 14px rgba(61,132,219,0.08); letter-spacing: 0.06em; opacity:0.98;}
+    body.darkmode .score-card { color: var(--color-accent); background: #243258;}
+  </style>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">🌙 Light/Dark</button>
+  <h1>Histology &amp; Embryology Final Exam Practice</h1>
+    <div class="animations">
+      <div class="micro-animation" title="Microscope animation">
+        <svg width="48" height="48" viewBox="0 0 48 48">
+          <ellipse cx="24" cy="38" rx="8" ry="5" fill="#61aceb"/>
+          <rect x="21" y="27" width="6" height="13" rx="3" fill="#4866a7"/>
+          <rect x="19" y="12" width="10" height="14" rx="5" fill="#e3e5ec" stroke="#61aceb" stroke-width="2"/>
+          <rect x="21" y="6" width="6" height="16" rx="3" fill="#61aceb"/>
+          <circle cx="24" cy="12" r="5" fill="#61aceb" />
+        </svg>
+      </div>
+      <div class="embryo-animation" title="Embryo animation">
+        <svg width="54" height="54" viewBox="0 0 54 54">
+          <ellipse cx="27" cy="38" rx="14" ry="11" fill="#ffd972"/>
+          <ellipse cx="20" cy="32" rx="9" ry="7" fill="#ffbcd9"/>
+          <ellipse cx="36" cy="34" rx="7" ry="5" fill="#c2f7b0"/>
+          <circle cx="27" cy="20" r="8" fill="#fcddff" stroke="#b668d3" stroke-width="2"/>
+          <circle cx="25" cy="18" r="2.5" fill="#b668d3"/>
+        </svg>
+      </div>
+    </div>
+    <div class="container">
+      <div class="progressbar">
+        <div class="progress-container">
+          <div class="progress-bar" style="width:0%"></div>
+          <span class="progress-label">0 / 38 Complete</span>
+        </div>
+      </div>
+      <form class="exam-form" id="examForm">
+        <button type="button" class="submit-btn" onclick="submitExam()">Submit Exam</button>
+        <!-- Inserted by JS -->
+        <button type="button" class="submit-btn" onclick="submitExam()">Submit Exam</button>
+      </form>
+      <div id="scoreDisplay"></div>
+    </div>
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+  const questionsRaw = [
+    [
+      "A cervical sinus is commonly lined with:",
+      ["Stratified squamous keratinized epithelium", "Simple cuboidal epithelium","Pseudostratified ciliated columnar epithelium with goblet cells","Transitional epithelium"],
+      2, "Cervical sinuses are remnants of branchial clefts and are lined with respiratory-type epithelium (pseudostratified ciliated columnar with goblet cells)."
+    ],
+    [
+      "Which of the following types of papillae on the tongue do <b>not</b> contain taste buds?",
+      ["Filiform","Foliate","Fungiform","Circumvallate"],
+      0, "Filiform papillae primarily provide a rough surface for mechanical function and do not have taste buds, unlike foliate, fungiform, and circumvallate papillae."
+    ],
+    [
+      "The mandible and the maxilla develop from which branchial arch?",
+      ["2nd","4th","1st","None of the above"],
+      2, "The first branchial (pharyngeal) arch gives rise to both the mandible and the maxilla."
+    ],
+    [
+      "Which type of neuron is most commonly found in the human nervous system, including autonomic and motor neurons?",
+      ["Unipolar","Bipolar","Multipolar","Pseudounipolar"],
+      2, "Multipolar neurons are the most abundant type in the human nervous system, found widely as motor and many autonomic neurons."
+    ],
+    [
+      "What cells form the enamel?",
+      ["Ameloblast","Cementoblast","Osteoblast","Osteoclast"],
+      0, "Ameloblasts are responsible for forming enamel during tooth development."
+    ],
+    [
+      "What region are cervical cysts usually found on the body?",
+      ["Midline of the neck","Lateral portion of the neck","Posterior portion of the neck","Occipital bone"],
+      1,"Cervical cysts typically present on the lateral portion of the neck, resulting from incomplete obliteration of the branchial clefts."
+    ],
+    [
+      "Merkel Cells are derived from neural crest cells.",
+      ["True","False"],
+      0, "Merkel Cells originate from neural crest cells, contributing to the mechanoreception within the skin’s epidermis."
+    ],
+    [
+      "The origin of the thyroid is the foramen cecum.",
+      ["True","False"],
+      0,"The thyroid gland originates at the foramen cecum, a remnant at the junction of the anterior two-thirds and posterior one-third of the tongue."
+    ],
+    [
+      "What salivary gland accounts for 69% or the majority of saliva secretion?",
+      ["Submandibular gland","Parotid gland","Sublingual gland","None of the above"],
+      0, "The submandibular gland produces about 69% of total saliva output, more than the parotid or sublingual glands."
+    ],
+    [
+      "When stimulated, which gland produces a major amount of saliva, but contributes 26% overall of total saliva?",
+      ["Submandibular gland","Parotid gland","Sublingual gland","None of the above"],
+      1, "The parotid gland produces large volumes during stimulation (e.g. eating), but overall makes up about 26% of saliva produced."
+    ],
+    [
+      "What drains the Parotid gland?",
+      ["Wharton’s Duct","Von Ebner’s Duct","Stensen’s Duct","Carson’s Duct"],
+      2, "The parotid gland is drained by Stensen’s duct, which opens in the oral cavity near the upper second molar."
+    ],
+    [
+      "All of the following are muscles of mastication EXCEPT?",
+      ["Lateral pterygoid","Medial pterygoid","Temporalis","Massetter","Risorius"],
+      4, "Risorius is a facial muscle involved in expression, not masticatory function, whereas the other muscles are involved in mastication."
+    ],
+    [
+      "Keratinized tissue is typically found in:",
+      ["Buccal mucosa","Gingiva","Soft palate","Ventral tongue"],
+      1, "Gingiva is the major oral keratinized tissue, whereas buccal mucosa, soft palate, and ventral tongue are usually non-keratinized."
+    ],
+    [
+      "The serous glands of Von Ebner are associated with which papillae?",
+      ["Foliate","Filliform","Fungiform","Circumvallate"],
+      3, "Von Ebner’s glands empty serous secretions at the base of circumvallate papillae to help flush the taste buds."
+    ],
+    [
+      "Dyphodontic dentition means:",
+      ["Continuous tooth replacement","No placement","Two sets of teeth","Only primary teeth"],
+      2, "'Dyphodontic' refers to having two sets of teeth: primary (deciduous) and permanent."
+    ],
+    [
+      "Predominant theory of dentin pain:",
+      ["Direct innervation","Hydrodynamic","Transduction","None of the above"],
+      1, "Hydrodynamic theory is the primary concept explaining dentin sensitivity: fluid movement in tubules activates sensory nerves."
+    ],
+    [
+      "Which cell type resorbs roots of primary teeth?",
+      ["Odontoblast","Cementoblast","Ameloblast","Osteoclast"],
+      3, "Osteoclasts resorb mineralized tissues, including the roots of primary teeth during exfoliation."
+    ],
+    [
+      "What influence does tetracycline have on tooth development?",
+      ["Collagen formation","Mineralization","Stains developing teeth","Enhances enamel hardness"],
+      2, "Tetracycline can bind to developing teeth and cause staining, especially if administered during tooth development."
+    ],
+    [
+      "Which structure gives rise to dentin?",
+      ["Ameloblast","Neural Crest Cells and Odontoblast","Stellate reticulum","Stratum intermedium"],
+      1, "Odontoblasts, derived from neural crest cells, produce dentin."
+    ],
+    [
+      "DEJ is formed at which stage?",
+      ["Bud","Cap","Bell","Crown completion"],
+      2, "During the bell stage, the dentinoenamel junction (DEJ) is formed as differentiation of odontoblasts and ameloblasts starts."
+    ],
+    [
+      "When the root sheath completes tissue induction and breaks down, what remnants are left behind?",
+      ["Enamel pearls","Epithelial rests","Odontoblasts","Neural crest cells"],
+      1, "Remnants of Hertwig's epithelial root sheath become epithelial rests of Malassez in the periodontal ligament."
+    ],
+    [
+      "What is the primary function of the enamel organ?",
+      ["Form enamel","Form dentin","Form cementum","Form bone"],
+      0,"The enamel organ is solely responsible for formation of enamel through ameloblast differentiation."
+    ],
+    [
+      "What layer of the oral mucosa does cell division primarily occur?",
+      ["Stratum basalis","Stratum superficial","Stratum spinosum","None of the above"],
+      0, "Most cell division occurs in the stratum basalis (basal layer) of the oral mucosa."
+    ],
+    [
+      "Adipose tissue is a portion of which tissue type?",
+      ["Connective tissue","Muscle tissue","Epithelial tissue","Nervous tissue"],
+      0, "Adipose tissue is specialized loose connective tissue."
+    ],
+    [
+      "Which organelle is primarily responsible for packaging and modifying proteins synthesized in the rough endoplasmic reticulum?",
+      ["Nucleolus","Golgi apparatus","Lysosome","Mitochondrion"],
+      1, "Golgi apparatus modifies, sorts, and packages proteins synthesized in the rER for secretion or cellular use."
+    ],
+    [
+      "Which type of cartilage is found in the articular surfaces of bones and in the trachea?",
+      ["Elastic cartilage","Fibrocartilage","Hyaline cartilage","Reticular cartilage"],
+      2, "Hyaline cartilage is most commonly found in articular surfaces of synovial joints and respiratory tract (trachea)."
+    ],
+    [
+      "The anterior ⅔ of the tongue is innervated by which cranial nerve?",
+      ["I","II","VII","III"],
+      2, "Facial nerve (CN VII) via chorda tympani provides taste sensation to the anterior 2/3 of the tongue."
+    ],
+    [
+      "The basic cell of cartilage is a chondrocyte?",
+      ["True","False"],
+      0, "Chondrocytes maintain and form cartilage tissue."
+    ],
+    [
+      "Which of the following is an example of masticatory mucosa?",
+      ["Floor of the mouth","Cheeks","Gingiva","All of the above"],
+      2, "Gingiva is the main type of masticatory mucosa; the others are lining mucosa."
+    ],
+    [
+      "What is a protein that regulates tooth differentiation? (When it is blocked, the tooth doesn’t develop)",
+      ["Y2K","Bmp4","SHH","MAPK"],
+      2, "Sonic hedgehog (SHH) protein regulates epithelial-mesenchymal interactions critical for tooth development."
+    ],
+    [
+      "Which of the following is a HOX gene?",
+      ["SHH","MSX1","MAPK","CAMP"],
+      1,"MSX1 is a homeobox (HOX) gene important in craniofacial patterning, including tooth development."
+    ],
+    [
+      "Dental Pulp has what type of collagen?",
+      ["Type I","Type III","Type I and III","Type IV"],
+      2, "Dental pulp contains both type I and type III collagen, providing elasticity and strength."
+    ],
+    [
+      "What attaches the tooth organ to the dental lamina?",
+      ["Central lamina","Lateral lamina","Crypt","Fusing lamina"],
+      1, "The lateral lamina connects the developing tooth germ to the dental lamina during tooth formation."
+    ],
+    [
+      "What best describes craniosynostosis?",
+      ["Premature fusion of the hard palate","Premature fusion of the sutures of the skull","Incomplete closure of the neural tube","Softening of the bones of the skull"],
+      1, "Craniosynostosis is defined as abnormal premature closure or fusion of skull sutures."
+    ],
+    [
+      "Programmed cell death is known as?",
+      ["Synostosis","Necrosis","Apoptosis","Craniosynostosis"],
+      2, "Apoptosis refers to genetically regulated, programmed cell death."
+    ],
+    [
+      "What is the surface specialization found in pseudo stratified columnar epithelium with goblet cells which moves mucus?",
+      ["Cilia","Goblet cells","Desmosomes","Gap junctions"],
+      0, "Cilia are mobile cell-surface extensions that move mucus and trapped particles along the epithelial surface."
+    ],
+    [
+      "The very first layer of dentin to form is mantle dentin.",
+      ["True","False"],
+      0, "Mantle dentin forms first during odontogenesis, underlying the enamel."
+    ],
+    [
+      "Which of the following groups of tonsils make up Waldeyer’s ring?",
+      ["Palatine, pharyngeal, and lingual","Palatine, submandibular, and lingual","Pharyngeal, buccal, and parotid","Lingual, sublingual, and palatine"],
+      0, "Waldeyer’s ring comprises the palatine, lingual, and pharyngeal tonsils—forming a ring of lymphoid tissue in the pharynx."
+    ],
+    [
+      "The junctional epithelium turns over rapidly.",
+      ["True","False"],
+      0, "Junctional epithelium has a fast turnover rate compared to other oral epithelia—important for integrity and defense."
+    ]
+  ];
+  // Shuffle questions
+  const questions = questionsRaw.map((q, i) => ({...q, origIdx: i}));
+  questions.sort(() => Math.random() - 0.5);
+  const abcd = ['A','B','C','D','E','F'];
+  const examForm = document.getElementById('examForm');
+  const scoreDisplay = document.getElementById('scoreDisplay');
+  let responses = Array(questions.length).fill(null);
+  function renderQuestions() {
+    // Remove previous cards
+    let formHtml = `<button type="button" class="submit-btn" onclick="submitExam()">Submit Exam</button>`;
+    questions.forEach((q, qi) => {
+      let choicesHtml = q[1].map((opt, ci) => {
+        return `<label class="answer" onclick="selectAnswer(${qi},${ci}, this)">
+          <input type="radio" name="q${qi}" value="${ci}" style="display:none;">
+          <span style="font-weight:bold;">${abcd[ci]}.</span> <span>${opt}</span>
+        </label>`;
+      }).join('');
+      formHtml += `
+      <div class="question-card" id="qcard${qi}">
+        <div class="question">
+          <span style="font-size:1.1em">${qi+1}. </span>${q[0]}
+        </div>
+        <div class="answers" id="answers${qi}">${choicesHtml}</div>
+        <div class="explanation">${q[3]}</div>
+      </div>`;
+    });
+    formHtml += `<button type="button" class="submit-btn" onclick="submitExam()">Submit Exam</button>`;
+    examForm.innerHTML = formHtml;
+    updateProgress();
+  }
+  window.selectAnswer = function(qi, ci, el) {
+    const answerEls = document.querySelectorAll(`#answers${qi} .answer`);
+    answerEls.forEach(ae => ae.classList.remove('selected'));
+    el.classList.add('selected');
+    responses[qi] = ci;
+    updateProgress();
+  }
+  function updateProgress() {
+    let answered = responses.filter(r => r !== null).length;
+    let percent = (answered / questions.length) * 100;
+    document.querySelector('.progress-bar').style.width = percent + "%";
+    document.querySelector('.progress-label').textContent = `${answered} / ${questions.length} Complete`;
+  }
+  window.submitExam = function() {
+    let correctCount = 0;
+    questions.forEach((q, qi) => {
+      const qcard = document.getElementById(`qcard${qi}`);
+      qcard.classList.add('graded');
+      let userResp = responses[qi];
+      const options = qcard.querySelectorAll('.answer');
+      options.forEach((opt, ci) => {
+        opt.classList.remove('selected','correct','incorrect');
+        if (userResp !== null && ci === userResp) {
+          if (ci == q[2]) opt.classList.add('correct'); else opt.classList.add('incorrect');
+        }
+        if (ci == q[2]) opt.classList.add('correct');
+        opt.querySelector('input').disabled = true;
+      });
+      qcard.querySelector('.explanation').style.display = "block";
+      if (userResp !== null && userResp == q[2]) correctCount++;
+    });
+    let scoreStr =
+      `You scored <span style="color:var(--color-accent);">${correctCount} / ${questions.length}</span> (${Math.round(100*correctCount/questions.length)}%)<br>`;
+    let note = '';
+    if (correctCount === questions.length) note = '<span style="color:var(--color-correct); font-size:1.1em;">Perfect! You are the histology/embryology master. 🧬🦷</span>';
+    else if (correctCount >= Math.floor(0.8*questions.length)) note = '<span style="color:var(--color-correct);">Excellent work! Almost perfect!</span>';
+    else if (correctCount >= Math.floor(0.5*questions.length)) note = '<span style="color:var(--color-accent);">Keep reviewing — you\'re learning well!</span>';
+    else note = '<span style="color:var(--color-incorrect);">Review is recommended. Try again for improvement!</span>';
+    scoreDisplay.innerHTML = `<div class="score-card">${scoreStr}${note}</div>`;
+  }
+  window.toggleTheme = function() {
+    document.body.classList.toggle('darkmode');
+    localStorage.setItem('darkmode', document.body.classList.contains('darkmode'));
+  }
+  if (localStorage.getItem('darkmode') === "true") document.body.classList.add('darkmode');
+  renderQuestions();
+});
+</script>
+</body>
+</html>
